@@ -20,4 +20,15 @@ export const tadarusRouter = new Hono()
 		});
 
 		return c.json(newTadarus);
+	})
+	.delete("/:id", async (c) => {
+		const id = c.req.param("id");
+
+		await prisma.tadarus.delete({
+			where: {
+				id: Number(id),
+			},
+		});
+
+		return c.json({ message: "Tadarus Report deleted successfully!" });
 	});
