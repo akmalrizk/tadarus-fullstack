@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Tadarus {
+  id Int @id @default(autoincrement())
+  juz Int 
+  fromSurah String
+  toSurah String
+}
